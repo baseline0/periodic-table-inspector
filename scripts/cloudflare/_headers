@@ -1,0 +1,28 @@
+# Cloudflare Pages response headers. scripts/build-site.mjs copies this file to dist/_headers.
+# Syntax: a path pattern line, then indented "Name: value" lines. Every matching rule applies.
+
+# Security headers on every response. There is deliberately no X-Frame-Options: the table supports being
+# embedded (?embed=1), so framing is allowed and the app limits itself to posting messages outward.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors *;
+
+# HTML revalidates on every request, so a deploy shows up immediately.
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/methodology.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Scripts, styles and data keep a short cache until filenames are content-hashed.
+/*.js
+  Cache-Control: public, max-age=3600
+/*.css
+  Cache-Control: public, max-age=3600
+/dist/*
+  Cache-Control: public, max-age=3600
+/data/*
+  Cache-Control: public, max-age=3600

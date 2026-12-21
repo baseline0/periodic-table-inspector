@@ -23,21 +23,15 @@ jobs:
         with:
           node-version: 20
           cache: npm
-      - name: Install and compile the stylesheet
+      - name: Install and build the site
         run: |
           npm ci
-          npm run build:css
+          npm run build
       - name: Check the facet data
         run: python3 scripts/validate_facets.py
-      - name: Assemble the site
-        run: |
-          mkdir -p _site/dist
-          cp index.html methodology.html app.js core.js styles.css _site/
-          cp -r data _site/data
-          cp dist/tailwind.css _site/dist/tailwind.css
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: dist
 
   deploy:
     needs: build

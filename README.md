@@ -9,9 +9,24 @@ A static, work-in-progress periodic table. Each element links to its cited scien
 
 The page loads JSON, so open it over HTTP rather than from the file system:
 
+    just build
     python3 -m http.server 8000
 
 Then visit http://127.0.0.1:8000/.
+
+## Deploy to Cloudflare Pages
+
+The site is static, so Cloudflare Pages serves the assembled `dist/` directory:
+
+    just build                      # or: npm run build
+    just preview                    # wrangler pages dev; npx downloads wrangler on first use
+
+Preview and production deploys (they need a Cloudflare account; the build deploys nothing):
+
+    npx wrangler pages deploy dist --project-name periodic-table-inspector --branch <branch>  # preview URL
+    npx wrangler pages deploy dist --project-name periodic-table-inspector                   # production
+
+Then attach a custom domain in the dashboard: **Workers & Pages → periodic-table-inspector → Custom domains → Set up a domain**. Headers, caching and the deferred capabilities are in [docs/cloudflare-pages.md](docs/cloudflare-pages.md).
 
 ## Report an issue
 

@@ -20,6 +20,15 @@ build-css:
     @test -d node_modules || npm install --no-audit --no-fund
     npm run build:css
 
+# Assemble the deployable site in dist/ (pages, scripts, compiled CSS, data and _headers).
+build: build-css
+    npm run build:site
+
+# Serve dist/ through the Cloudflare Pages runtime. npx downloads wrangler on first use; no account is needed.
+# Local state goes under dist/ so the checkout stays clean (dist/ is git-ignored).
+preview: build
+    npx --yes wrangler pages dev dist --persist-to dist/.wrangler
+
 # Serve the latest version: this checkout, which is main.
 serve-latest PORT=latest_port: build-css
     @echo "latest (main) at http://localhost:{{PORT}}  (Ctrl+C to stop)"
