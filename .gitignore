@@ -6,3 +6,6 @@ node_modules/
 dist/
 
 TODO.md
+.env
+.env.*
+!.env.example
